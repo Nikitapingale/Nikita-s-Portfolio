@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikita Pingale — Data Analyst & Business Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1219;
+    --card: #111820;
+    --border: rgba(100,180,255,0.08);
+    --accent: #4fc8f0;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --text: #e8edf5;
+    --muted: #6b7f96;
+    --warm: #f59e0b;
+    --grid: rgba(79,200,240,0.03);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '// ';
+    color: var(--accent2);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title .line2 {
+    display: block;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: #8fa3bc;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    background: rgba(79,200,240,0.04);
+    transition: all 0.3s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,200,240,0.08);
+  }
+
+  /* Floating data orb */
+  .hero-orb {
+    position: absolute;
+    right: -5%;
+    top: 10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%,
+      rgba(79,200,240,0.06) 0%,
+      rgba(167,139,250,0.04) 40%,
+      transparent 70%);
+    animation: orbPulse 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ── SHARED ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-top: 1.2rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #8fa3bc;
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.4rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .about-text p em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .about-sidebar {}
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+
+  .about-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .about-card-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .about-card-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, transparent, rgba(79,200,240,0.02), transparent);
+  }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    gap: 2rem;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.4rem;
+  }
+
+  .exp-duration {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .exp-item {
+    border-left: 1px solid var(--border);
+    padding-left: 1.2rem;
+  }
+
+  .exp-item-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-item-desc {
+    font-size: 0.88rem;
+    color: #8fa3bc;
+    line-height: 1.65;
+  }
+
+  .impact-bar {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .impact-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(52,211,153,0.06);
+    border: 1px solid rgba(52,211,153,0.15);
+    padding: 0.6rem 1.2rem;
+    border-radius: 2px;
+  }
+
+  .impact-pill-icon {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
+  }
+
+  .impact-pill span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    padding: 8rem 0;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.35s ease;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0% 0%, rgba(79,200,240,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(79,200,240,0.25);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .project-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+    margin-top: 1.2rem;
+  }
+
+  .project-text {
+    font-size: 0.875rem;
+    color: #8fa3bc;
+    line-height: 1.7;
+  }
+
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tool-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(167,139,250,0.2);
+    color: var(--accent2);
+    background: rgba(167,139,250,0.04);
+  }
+
+  .project-impact {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.2rem;
+    background: rgba(52,211,153,0.04);
+    border-left: 2px solid var(--accent3);
+  }
+
+  .project-impact-text {
+    font-size: 0.82rem;
+    color: var(--accent3);
+    font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, transparent, rgba(167,139,250,0.02), transparent);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.2rem;
+    position: relative;
+  }
+
+  .skill-category.wide {
+    grid-column: span 2;
+  }
+
+  .skill-cat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .skill-cat-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .skill-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.25s;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,200,240,0.05);
+  }
+
+  .skill-badge.highlight {
+    border-color: rgba(79,200,240,0.3);
+    color: var(--accent);
+    background: rgba(79,200,240,0.06);
+  }
+
+  /* ── EDUCATION ── */
+  #education {
+    padding: 8rem 0;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent2), transparent);
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: #8fa3bc;
+    margin-bottom: 1.2rem;
+  }
+
+  .edu-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .edu-cgpa {
+    text-align: center;
+  }
+
+  .cgpa-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .cgpa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, transparent, rgba(245,158,11,0.02), transparent);
+  }
+
+  .achievement-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .achievement-card:hover {
+    border-color: rgba(245,158,11,0.25);
+    transform: translateX(6px);
+  }
+
+  .achievement-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,158,11,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    background: rgba(245,158,11,0.06);
+  }
+
+  .achievement-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── IMPACT ── */
+  #impact {
+    padding: 8rem 0;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .impact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .impact-card:hover {
+    border-color: rgba(79,200,240,0.2);
+    transform: translateY(-4px);
+  }
+
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .impact-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .impact-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .impact-summary-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #b0c4d8;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .impact-summary-text em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 8rem 0 6rem;
+    background: linear-gradient(180deg, transparent, rgba(79,200,240,0.03));
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-subtext {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.4rem 1.8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,200,240,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: rgba(79,200,240,0.3);
+    transform: translateX(6px);
+  }
+
+  .contact-link:hover::before { opacity: 1; }
+
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    background: rgba(79,200,240,0.05);
+  }
+
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-link-value {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .contact-link-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 1.1rem;
+    transition: transform 0.3s;
+  }
+
+  .contact-link:hover .contact-link-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .footer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1) translate(0,0); opacity: 0.6; }
+    50%       { transform: scale(1.05) translate(-20px,20px); opacity: 1; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    #hero, .container { padding-left: 2rem; padding-right: 2rem; }
+    .hero-stats { gap: 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; gap: 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-category.wide { grid-column: span 2; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-header { flex-direction: column; }
+    .edu-card { grid-template-columns: 1fr; text-align: left; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">N. Pingale</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div style="max-width:1100px;margin:0 auto;padding:0 4rem;">
+    <p class="hero-eyebrow">Data Analyst &nbsp;&bull;&nbsp; Business Analyst &nbsp;&bull;&nbsp; Physics Wallah</p>
+    <h1 class="hero-title">
+      Nikita<br>
+      <em>Pingale</em>
+      <span class="line2">Turning Data Into<br>Decisions That Move Business</span>
+    </h1>
+    <p class="hero-desc">
+      I architect BI ecosystems, automate data pipelines, and translate messy, multi-source e-commerce data into dashboards that actually move business — across 1P, 3P (Amazon & Flipkart), and B2B channels. If there's a revenue question, I build the system that answers it.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Power BI</span>
+      <span class="tag">SQL · Snowflake</span>
+      <span class="tag">Python · Airflow</span>
+      <span class="tag">E-commerce Analytics</span>
+      <span class="tag">ETL Automation</span>
+      <span class="tag">Funnel Analysis</span>
+      <span class="tag">DAX · Power Query</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Power BI Dashboards Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60%</div>
+        <div class="stat-label">Reduction in Manual Reporting</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">97%+</div>
+        <div class="stat-label">Reporting Accuracy Achieved</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Channels: 1P · 3P · B2B</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">01 &mdash; About</span>
+      <h2 class="section-title">The Story Behind the <em>Numbers</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Some people stumble into data. <strong>I ran toward it.</strong> From my first encounter with query-based problem solving during my Computer Engineering degree, I knew I'd found my language — one that could turn noise into narrative, and numbers into decisions.
+        </p>
+        <p>
+          I graduated with a CGPA of <em>8.41</em> from Savitribai Phule Pune University, consistently among the top in my cohort. But what truly shaped my path wasn't just academics — it was the obsession with understanding <em>why</em> a metric moves, not just that it did. That question is what gets me to open a SQL editor before my morning chai cools down.
+        </p>
+        <p>
+          In my role at Physics Wallah, I work at the intersection of data engineering and business strategy. I don't just pull numbers — I design the systems that <em>generate</em> the numbers. That means building star-schema models in Snowflake, writing DAX measures that capture margin erosion by SKU, engineering Airflow DAGs that eliminate manual Monday-morning data pulls, and designing Power BI reports that make a business head say "I see exactly where we're leaking revenue."
+        </p>
+        <p>
+          What I love most is bridging the gap between raw, unstructured operational data and the clean, trustworthy insight that drives a business decision. Whether it's a funnel drop-off no one noticed, a reconciliation mismatch hiding in Amazon settlement rows, or a warehouse TAT trend that predicts next week's SLA breach — <em>I find it and I visualize it in a way that makes it impossible to ignore.</em>
+        </p>
+        <p>
+          I work closely with product, finance, operations, and growth teams — gathering requirements, writing BRDs, running UAT, and making sure that what gets built in the BI layer actually reflects how the business thinks and operates.
+        </p>
+      </div>
+      <div class="about-sidebar">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-label">Current Role</div>
+          <div class="about-card-value">Data Analyst / Business Analyst</div>
+          <div class="about-card-sub">Physics Wallah &nbsp;·&nbsp; Dec 2024 – Present</div>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-label">Education</div>
+          <div class="about-card-value">B.E. in Computer Science</div>
+          <div class="about-card-sub">Savitribai Phule Pune University &nbsp;·&nbsp; CGPA 8.41</div>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-label">Core Strength</div>
+          <div class="about-card-value">E-commerce Analytics & BI</div>
+          <div class="about-card-sub">Dashboards · Pipelines · Stakeholder Intelligence</div>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-label">Recognition</div>
+          <div class="about-card-value">E-commerce Dept. Award</div>
+          <div class="about-card-sub">Physics Wallah &nbsp;·&nbsp; Analytical Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">02 &mdash; Experience</span>
+      <h2 class="section-title">Where <em>Impact</em> Lives</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Data Analyst / Business Analyst</div>
+          <div class="exp-company">Physics Wallah &nbsp;&mdash;&nbsp; E-commerce Division</div>
+        </div>
+        <div class="exp-duration">Dec 2024 &mdash; Present</div>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-item">
+          <div class="exp-item-title">E-commerce Analytics</div>
+          <div class="exp-item-desc">I own end-to-end analytics across 1P, 3P (Amazon & Flipkart), and B2B channels. I dig into channel-level performance — GMV trends, category growth, return rates, margin compression — and surface the signals that tell the business where to push harder and where to pull back.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-title">Revenue & Sales Dashboards</div>
+          <div class="exp-item-desc">I've designed and shipped 15+ Power BI dashboards using calculated DAX measures, dynamic date intelligence, and drill-through pages. These aren't just charts — they're decision tools. Leadership opens them every Monday morning to align on where the business stands and where it needs to go.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-title">Funnel & Conversion Analysis</div>
+          <div class="exp-item-desc">I built user-level funnel tracking from impression to first purchase to repeat purchase — with cohort retention curves and conversion rate breakdowns at every stage. When I identified two critical drop-off points in the checkout flow, those insights directly fed into the product team's optimization sprint.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-title">Warehouse & Fulfillment Analytics</div>
+          <div class="exp-item-desc">I built TAT and pendency dashboards that give the ops team real-time visibility into aging orders, at-risk SLAs, and dispatch delays by warehouse location and SKU. The shift from reactive firefighting to proactive SLA management? That started with this dashboard.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-title">Finance Reconciliation</div>
+          <div class="exp-item-desc">I automated the monthly revenue reconciliation workflow between Amazon/Flipkart settlement files and our internal records using Python and SQL. What used to take 2–3 days of manual spreadsheet work now runs in hours, with 97%+ accuracy and flagged discrepancies served directly to the finance team.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-title">ETL Pipelines & Automation</div>
+          <div class="exp-item-desc">I design and maintain scheduled ETL pipelines on Airflow that pull from Snowflake, Redshift, and Trino — transforming raw operational data into analytics-ready datasets without anyone touching a keyboard. This automation reclaimed 40–60% of analyst time that used to disappear into manual data prep.</div>
+        </div>
+      </div>
+
+      <div class="impact-bar">
+        <div class="impact-pill"><div class="impact-pill-icon"></div><span>15+ Dashboards Shipped</span></div>
+        <div class="impact-pill"><div class="impact-pill-icon"></div><span>40–60% Less Manual Effort</span></div>
+        <div class="impact-pill"><div class="impact-pill-icon"></div><span>97%+ Reporting Accuracy</span></div>
+        <div class="impact-pill"><div class="impact-pill-icon"></div><span>Amazon · Flipkart · B2B Coverage</span></div>
+        <div class="impact-pill"><div class="impact-pill-icon"></div><span>Cross-functional Stakeholder Reporting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">03 &mdash; Key Projects</span>
+      <h2 class="section-title">Work That <em>Moved</em> Business</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Featured Project -->
+      <div class="project-card featured reveal">
+        <div>
+          <div class="project-num">Project 01</div>
+          <div class="project-title">E-commerce Sales & Growth Dashboard</div>
+          <div class="project-section-label">Problem</div>
+          <p class="project-text">Leadership had no unified view of sales performance across Amazon, Flipkart, and B2B channels. Data was scattered across portal exports, manual sheets, and delayed email reports — making fast, confident decisions almost impossible.</p>
+          <div class="project-section-label">Approach</div>
+          <p class="project-text">I designed a star-schema data model that consolidated multi-channel data into Snowflake, then built Power BI dashboards with time-intelligence DAX measures — rolling 30/90-day GMV, revenue net of returns, margin by category, and MoM/YoY growth comparisons per channel. Drill-throughs let any team member go from summary to SKU-level in two clicks.</p>
+        </div>
+        <div>
+          <div class="project-section-label">Tools Used</div>
+          <div class="project-tools">
+            <span class="tool-chip">Power BI</span>
+            <span class="tool-chip">DAX</span>
+            <span class="tool-chip">Snowflake</span>
+            <span class="tool-chip">SQL</span>
+            <span class="tool-chip">Power Query</span>
+          </div>
+          <div class="project-section-label" style="margin-top:1.8rem;">Impact</div>
+          <div class="project-impact">
+            <div class="project-impact-text">This became the single source of truth for revenue reporting. Senior leadership now makes weekly channel allocation decisions directly from these dashboards — no more "let me pull that manually" moments.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-num">Project 02</div>
+        <div class="project-title">Funnel & User Retention Analysis</div>
+        <div class="project-section-label">Problem</div>
+        <p class="project-text">Traffic was strong but conversions were soft, and nobody could explain exactly where users were walking away. Post-first-purchase retention was declining with no analytical structure to diagnose it.</p>
+        <div class="project-section-label">Approach</div>
+        <p class="project-text">I mapped the full user journey — awareness → PDP view → cart → checkout → purchase → re-purchase — and modeled step-level conversion rates with cohort-based retention curves. I layered in device type, channel source, and category to isolate the highest-impact drop-off segments.</p>
+        <div class="project-tools">
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">Trino</span>
+        </div>
+        <div class="project-impact">
+          <div class="project-impact-text">Pinpointed 2 critical drop-off stages. My findings went directly into the product team's optimization sprint the following quarter.</div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-num">Project 03</div>
+        <div class="project-title">Warehouse Pendency & TAT Dashboard</div>
+        <div class="project-section-label">Problem</div>
+        <p class="project-text">Fulfillment delays were only visible after something broke — a customer complaint or a missed SLA. The ops team had zero proactive visibility into orders aging in the system or at risk of breaching dispatch windows.</p>
+        <div class="project-section-label">Approach</div>
+        <p class="project-text">I built a real-time warehouse dashboard tracking order pendency by SKU, warehouse location, and age-bucket (0–24hr, 24–48hr, 48hr+). I embedded SLA thresholds with conditional color logic so at-risk orders surface automatically — no one needs to hunt for them.</p>
+        <div class="project-tools">
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Redshift</span>
+          <span class="tool-chip">DAX</span>
+        </div>
+        <div class="project-impact">
+          <div class="project-impact-text">Ops shifted from reactive to proactive. The team now catches at-risk shipments before breach — not after the customer complains.</div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-num">Project 04</div>
+        <div class="project-title">Finance Reconciliation & Revenue Validation</div>
+        <div class="project-section-label">Problem</div>
+        <p class="project-text">Every month, reconciling Amazon and Flipkart settlement files against our internal order records was a 2–3 day manual process. It was slow, error-prone, and left the finance team with no confidence in the numbers until the cycle was fully complete.</p>
+        <div class="project-section-label">Approach</div>
+        <p class="project-text">I built an automated reconciliation pipeline in Python — ingesting platform settlement exports, joining against internal order data, computing net payables, and auto-flagging rows where amounts didn't match within defined tolerance thresholds. Output: a clean validated summary delivered directly to finance.</p>
+        <div class="project-tools">
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">Pandas</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Excel</span>
+        </div>
+        <div class="project-impact">
+          <div class="project-impact-text">97%+ accuracy. Reconciliation cycle cut from days to hours, freeing the finance team from spreadsheet archaeology every month-end.</div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-num">Project 05</div>
+        <div class="project-title">ETL Automation & Secure Reporting</div>
+        <div class="project-section-label">Problem</div>
+        <p class="project-text">A significant chunk of analyst time was disappearing into repetitive data pulls, manual transformations, and copy-pasting reports into emails. Time that should have been spent on actual analysis was being eaten up by infrastructure work.</p>
+        <div class="project-section-label">Approach</div>
+        <p class="project-text">I designed and deployed Airflow DAGs that schedule ingestion from multiple sources, apply business-logic transformations, load into Snowflake, and push access-controlled reports to the right stakeholders automatically. No manual trigger. No missed Monday report.</p>
+        <div class="project-tools">
+          <span class="tool-chip">Airflow</span>
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">Snowflake</span>
+          <span class="tool-chip">Trino</span>
+          <span class="tool-chip">Redshift</span>
+        </div>
+        <div class="project-impact">
+          <div class="project-impact-text">40–60% of manual reporting overhead eliminated. The team now spends that time on insights — not infrastructure.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">04 &mdash; Technical Skills</span>
+      <h2 class="section-title">The Full <em>Toolkit</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-label">Data & Querying</div>
+        <div class="skill-list">
+          <span class="skill-badge highlight">SQL</span>
+          <span class="skill-badge highlight">Snowflake</span>
+          <span class="skill-badge">Redshift</span>
+          <span class="skill-badge">Trino</span>
+          <span class="skill-badge">Data Modeling</span>
+          <span class="skill-badge">Star Schema</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-label">BI & Visualization</div>
+        <div class="skill-list">
+          <span class="skill-badge highlight">Power BI</span>
+          <span class="skill-badge highlight">DAX</span>
+          <span class="skill-badge">Power Query</span>
+          <span class="skill-badge">Advanced Excel</span>
+          <span class="skill-badge">KPI Frameworks</span>
+          <span class="skill-badge">Dashboard Design</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-label">Automation & Engineering</div>
+        <div class="skill-list">
+          <span class="skill-badge highlight">Python</span>
+          <span class="skill-badge">Pandas</span>
+          <span class="skill-badge">Airflow</span>
+          <span class="skill-badge">ETL Pipelines</span>
+          <span class="skill-badge">Data Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-category wide reveal reveal-delay-1">
+        <div class="skill-cat-label">Business Analysis</div>
+        <div class="skill-list">
+          <span class="skill-badge highlight">Requirement Gathering</span>
+          <span class="skill-badge">BRD / FRD Writing</span>
+          <span class="skill-badge">UAT</span>
+          <span class="skill-badge">Agile Methodology</span>
+          <span class="skill-badge">Jira</span>
+          <span class="skill-badge">Confluence</span>
+          <span class="skill-badge">Stakeholder Management</span>
+          <span class="skill-badge">Process Documentation</span>
+        </div>
+      </div>
+
+      <div class="skill-category wide reveal reveal-delay-2">
+        <div class="skill-cat-label">Domain Expertise</div>
+        <div class="skill-list">
+          <span class="skill-badge highlight">E-commerce Analytics</span>
+          <span class="skill-badge highlight">Funnel Analysis</span>
+          <span class="skill-badge">Warehouse Analytics</span>
+          <span class="skill-badge">Finance Reconciliation</span>
+          <span class="skill-badge">KPI Development</span>
+          <span class="skill-badge">Conversion Optimization</span>
+          <span class="skill-badge">Retention Analysis</span>
+          <span class="skill-badge">Amazon · Flipkart · B2B</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">05 &mdash; Education</span>
+      <h2 class="section-title">Built on a <em>Strong</em> Foundation</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">Bachelor of Engineering<br>in Computer Science</div>
+        <div class="edu-school">Savitribai Phule Pune University &nbsp;&middot;&nbsp; Pune, India</div>
+        <p class="edu-note">
+          I was consistently among the <strong>top performers</strong> in my cohort, building strong foundations in data structures, algorithms, database systems, and software engineering. That academic discipline is what I bring to every data problem — structured thinking, clean logic, and a bias for getting it right.
+        </p>
+      </div>
+      <div class="edu-cgpa">
+        <div class="cgpa-num">8.41</div>
+        <div class="cgpa-label">CGPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">06 &mdash; Recognition</span>
+      <h2 class="section-title">Moments That <em>Matter</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏆</div>
+      <div>
+        <div class="achievement-title">E-commerce Department Recognition — Physics Wallah</div>
+        <div class="achievement-desc">Recognized by E-commerce Department leadership for building the reporting infrastructure that transformed how the team tracks and acts on commercial performance data. From scattered spreadsheets to a unified BI layer — I built that foundation and the culture of trusting data that came with it.</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-1">
+      <div class="achievement-icon">📊</div>
+      <div>
+        <div class="achievement-title">Built a Multi-channel BI Ecosystem from Scratch</div>
+        <div class="achievement-desc">I architected the complete analytics infrastructure for the e-commerce operation — covering 1P, Amazon, Flipkart, and B2B. Before this, there was no consistent reporting layer. Today, it's the analytical backbone for planning, operations, and finance decisions across the business.</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-2">
+      <div class="achievement-icon">⚡</div>
+      <div>
+        <div class="achievement-title">40–60% Productivity Uplift via ETL Automation</div>
+        <div class="achievement-desc">I replaced hours of weekly manual data wrangling with automated Airflow pipelines. The result wasn't just efficiency — it was a shift in how the analytics team operates. We went from spending most of our time collecting data to spending it on interpreting data.</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal reveal-delay-1">
+      <div class="achievement-icon">🎓</div>
+      <div>
+        <div class="achievement-title">Academic Excellence — CGPA 8.41, Top of Cohort</div>
+        <div class="achievement-desc">Graduated with distinction from Savitribai Phule Pune University, consistently in the top tier of my Computer Engineering batch. The discipline and precision I built academically directly shapes how I approach complex data problems today.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">07 &mdash; Portfolio Impact</span>
+      <h2 class="section-title">Analytics That <em>Drive</em> Decisions</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-number">15+</div>
+        <div class="impact-desc">Power BI dashboards<br>live in production</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-1">
+        <div class="impact-number">60%</div>
+        <div class="impact-desc">Reduction in manual<br>reporting overhead</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-2">
+        <div class="impact-number">97%</div>
+        <div class="impact-desc">Finance reconciliation<br>accuracy achieved</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-3">
+        <div class="impact-number">5</div>
+        <div class="impact-desc">Major analytics<br>projects delivered</div>
+      </div>
+    </div>
+
+    <div class="impact-summary reveal">
+      <p class="impact-summary-text">
+        I don't just report what happened — I build the systems that help businesses understand <em>why it happened</em>, spot what's coming next, and act before the window closes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-num">08 &mdash; Contact</span>
+        <h2 class="contact-headline">Let's Build Something<br><em>Insightful</em> Together</h2>
+        <p class="contact-subtext">
+          I'm open to conversations about data challenges, analytics architecture, BI design, or new opportunities. If you have a problem that data can solve — I'd love to hear it.
+        </p>
+      </div>
+      <div class="contact-links reveal reveal-delay-1">
+        <a class="contact-link" href="mailto:nikitapingale46@gmail.com">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">nikitapingale46@gmail.com</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a class="contact-link" href="tel:+91XXXXXXXXXX">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">+91 XXXXX XXXXX</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/nikitapingale" target="_blank">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/nikitapingale</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 Nikita Pingale &nbsp;·&nbsp; Data Analyst / Business Analyst</span>
+  <span class="footer-tag">// Built with data-driven precision</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counters in hero
+  function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(current) + suffix;
+    }, 20);
+  }
+
+  setTimeout(() => {
+    const statNums = document.querySelectorAll('.stat-num');
+    const data = [
+      { val: 15, suffix: '+' },
+      { val: 60, suffix: '%' },
+      { val: 97, suffix: '%+' },
+      { val: 3, suffix: '' },
+    ];
+    statNums.forEach((el, i) => {
+      if (data[i]) animateCounter(el, data[i].val, data[i].suffix);
+    });
+  }, 1200);
+</script>
+
+</body>
+</html>
